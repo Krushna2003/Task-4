@@ -1,0 +1,110 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>To-Do App</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    body {
+      background: linear-gradient(135deg, #89f7fe 0%, #66a6ff 100%);
+      font-family: 'Segoe UI', Arial, sans-serif;
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .card {
+      background: #fff;
+      border-radius: 16px;
+      box-shadow: 0 8px 32px rgba(102,166,255,0.2);
+      padding: 32px 24px;
+      width: 350px;
+      text-align: center;
+      transition: box-shadow 0.3s;
+    }
+    .card:hover {
+      box-shadow: 0 12px 40px rgba(102,166,255,0.3);
+    }
+    h1 {
+      color: #66a6ff;
+      margin-bottom: 24px;
+      font-size: 2rem;
+      letter-spacing: 2px;
+    }
+    #taskInput {
+      width: 70%;
+      padding: 10px;
+      border: 1px solid #66a6ff;
+      border-radius: 8px;
+      outline: none;
+      font-size: 1rem;
+      margin-bottom: 12px;
+      transition: border-color 0.2s;
+    }
+    #taskInput:focus {
+      border-color: #89f7fe;
+    }
+    #addBtn, #clearAll {
+      background: linear-gradient(90deg, #66a6ff 0%, #89f7fe 100%);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 18px;
+      margin: 8px 4px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.2s;
+    }
+    #addBtn:hover, #clearAll:hover {
+      background: linear-gradient(90deg, #89f7fe 0%, #66a6ff 100%);
+      transform: translateY(-2px) scale(1.05);
+    }
+    #taskList {
+      list-style: none;
+      padding: 0;
+      margin: 20px 0;
+      max-height: 200px;
+      overflow-y: auto;
+    }
+    #taskList li {
+      background: #f0f7ff;
+      margin-bottom: 10px;
+      padding: 10px 16px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 1rem;
+      transition: background 0.2s;
+    }
+    #taskList li:hover {
+      background: #e0ecff;
+    }
+    .deleteBtn {
+      background: #ff6b6b;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      padding: 5px 10px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      transition: background 0.2s;
+    }
+    .deleteBtn:hover {
+      background: #ff3b3b;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>To-Do</h1>
+    <input id="taskInput" placeholder="New task">
+    <button id="addBtn">Add</button>
+    <ul id="taskList"></ul>
+    <button id="clearAll">Clear All</button>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
